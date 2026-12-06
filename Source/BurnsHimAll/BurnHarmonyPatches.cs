@@ -41,6 +41,23 @@ namespace BurnsHimAll
         }
     }
 
+    [HarmonyPatch(typeof(Pawn_WorkSettings), nameof(Pawn_WorkSettings.EnableAndInitialize))]
+    public static class Patch_Pawn_WorkSettings_EnableAndInitialize
+    {
+        public static void Postfix(Pawn_WorkSettings __instance, Pawn ___pawn)
+        {
+            if (___pawn == null || BurnDefOf.BHA_Incineration == null)
+            {
+                return;
+            }
+
+            if (!___pawn.WorkTypeIsDisabled(BurnDefOf.BHA_Incineration) && __instance.GetPriority(BurnDefOf.BHA_Incineration) == 0)
+            {
+                __instance.SetPriority(BurnDefOf.BHA_Incineration, 3);
+            }
+        }
+    }
+
     [HarmonyPatch]
     public static class Patch_WorkGiver_FightFires_HasJobOnThing
     {
@@ -64,37 +81,15 @@ namespace BurnsHimAll
         }
     }
 
-    [HarmonyPatch]
-    public static class Patch_JobGiver_FightFires_TryGiveJob
+    [HarmonyPatch(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.StartJob))]
+    public static class Patch_Pawn_JobTracker_StartJob
     {
-        public static bool Prepare() => TargetMethod() != null;
-
-        public static MethodBase TargetMethod()
+        public static bool Prefix(Job newJob)
         {
-            Type type = AccessTools.TypeByName("RimWorld.JobGiver_FightFires")
-                ?? AccessTools.TypeByName("RimWorld.JobGiver_AIFightFires");
-            return type != null ? AccessTools.Method(type, "TryGiveJob") : null;
-        }
-
-        public static void Postfix(ref Job __result)
-        {
-            if (__result != null && BurnLogic.IsProtectedBurnFireOrTarget(__result.targetA.Thing))
+            if ((newJob?.def == JobDefOf.BeatFire || newJob?.def == JobDefOf.ExtinguishSelf) && newJob.targetA.HasThing)
             {
-                __result = null;
-            }
-        }
-    }
-
-    [HarmonyPatch(typeof(ReservationManager), nameof(ReservationManager.Reserve))]
-    public static class Patch_ReservationManager_Reserve
-    {
-        public static bool Prefix(Job job, LocalTargetInfo target, ref bool __result)
-        {
-            if (target.HasThing && BurnLogic.IsProtectedBurnFireOrTarget(target.Thing))
-            {
-                if (job?.def == JobDefOf.BeatFire || job?.def == JobDefOf.ExtinguishSelf)
+                if (BurnLogic.IsProtectedBurnFireOrTarget(newJob.targetA.Thing))
                 {
-                    __result = false;
                     return false;
                 }
             }

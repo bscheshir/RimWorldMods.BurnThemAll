@@ -22,6 +22,11 @@ namespace BurnsHimAll
 
         public override bool ShouldSkip(Pawn pawn, bool forced = false)
         {
+            if (forced)
+            {
+                return true;
+            }
+
             return !BurnCalculator.FindBestTool(pawn, includeCooldownSpew: false).IsValid;
         }
 

@@ -20,9 +20,10 @@ namespace BurnsHimAll
             this.FailOn(() => !BurnLogic.HasBurnDesignation(TargetItem));
 
             Toil checkDone = Toils_General.Label();
-            yield return checkDone;
+            Toil endJob = Toils_General.Label();
 
-            yield return Toils_Jump.JumpIf(Toils_General.Label(), () => BurnLogic.IsTargetCurrentlyBurning(TargetItem));
+            yield return checkDone;
+            yield return Toils_Jump.JumpIf(endJob, () => BurnLogic.IsTargetCurrentlyBurning(TargetItem));
 
             Toil findSpot = Toils_General.Do(() =>
             {
@@ -38,13 +39,14 @@ namespace BurnsHimAll
             });
             yield return findSpot;
 
-            Toil gotoSpot = Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
-            yield return gotoSpot;
+            yield return Toils_Goto.GotoCell(TargetIndex.B, PathEndMode.OnCell);
 
-            Toil attackTarget = Toils_General.Do(() =>
+            Toil castAttack = new Toil();
+            castAttack.initAction = () =>
             {
                 if (BurnLogic.IsTargetCurrentlyBurning(TargetItem))
                 {
+                    ReadyForNextToil();
                     return;
                 }
 
@@ -55,6 +57,7 @@ namespace BurnsHimAll
                     return;
                 }
 
+                pawn.rotationTracker.FaceTarget(TargetItem);
                 if (tool.Ability != null)
                 {
                     tool.Ability.Activate(TargetItem, TargetItem);
@@ -63,20 +66,35 @@ namespace BurnsHimAll
                 {
                     tool.Verb.TryStartCastOn(TargetItem, surpriseAttack: false, canHitNonTargetPawns: true);
                 }
-            });
-            attackTarget.defaultCompleteMode = ToilCompleteMode.Delay;
-            attackTarget.defaultDuration = 90;
-            attackTarget.WithProgressBarToilDelay(TargetIndex.A);
-            attackTarget.AddPreTickAction(() =>
+            };
+            castAttack.tickAction = () =>
+            {
+                if (BurnLogic.IsTargetCurrentlyBurning(TargetItem))
+                {
+                    ReadyForNextToil();
+                    return;
+                }
+
+                if (!pawn.stances.FullBodyBusy)
+                {
+                    ReadyForNextToil();
+                }
+            };
+            castAttack.defaultCompleteMode = ToilCompleteMode.Never;
+            yield return castAttack;
+
+            Toil waitIgnition = Toils_General.Wait(60);
+            waitIgnition.AddPreTickAction(() =>
             {
                 if (BurnLogic.IsTargetCurrentlyBurning(TargetItem))
                 {
                     ReadyForNextToil();
                 }
             });
-            yield return attackTarget;
+            yield return waitIgnition;
 
             yield return Toils_Jump.JumpIf(checkDone, () => !BurnLogic.IsTargetCurrentlyBurning(TargetItem) && !TargetItem.DestroyedOrNull());
+            yield return endJob;
         }
 
         private void EquipInventoryWeaponIfNeeded(IncendiaryTool tool)

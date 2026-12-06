@@ -90,6 +90,12 @@
 		</ItemGroup>
 		<Copy SourceFiles="@(DefFiles)" DestinationFiles="@(DefFiles->'$(ModFolder)\Defs\%(RecursiveDir)%(Filename)%(Extension)')" />
 
+		<!-- Файлы игровых патчей (Patches) -->
+		<ItemGroup>
+			<PatchFiles Include="Patches\**\*.*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(PatchFiles)" DestinationFiles="@(PatchFiles->'$(ModFolder)\Patches\%(RecursiveDir)%(Filename)%(Extension)')" />
+
 		<!-- Файлы текстур -->
 		<ItemGroup>
 			<TextureFiles Include="Textures\**\*.*" Exclude="Textures\**\*.svg" />
