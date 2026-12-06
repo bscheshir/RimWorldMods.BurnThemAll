@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<WorkTypeDef>
+		<defName>BHA_Incineration</defName>
+		<labelShort>Incinerate</labelShort>
+		<pawnLabel>Incinerator</pawnLabel>
+		<gerundLabel>incinerating</gerundLabel>
+		<description>Ignite designated corpses and items from a safe distance using incendiary weapons or fire spew.</description>
+		<verb>Ignite</verb>
+		<naturalPriority>1340</naturalPriority>
+		<alwaysStartActive>true</alwaysStartActive>
+		<requireCapableColonist>true</requireCapableColonist>
+		<workTags>
+			<li>Violent</li>
+		</workTags>
+	</WorkTypeDef>
+</Defs>

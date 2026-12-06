@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<WorkGiverDef>
+		<defName>BHA_BurnItems</defName>
+		<label>burn marked items</label>
+		<giverClass>BurnsHimAll.WorkGiver_BurnItem</giverClass>
+		<workType>BHA_Incineration</workType>
+		<priorityInType>50</priorityInType>
+		<verb>burn</verb>
+		<gerund>burning</gerund>
+		<scanThings>true</scanThings>
+		<scanCells>false</scanCells>
+	</WorkGiverDef>
+</Defs>

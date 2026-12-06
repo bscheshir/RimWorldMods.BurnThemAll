@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BHA_SettingsCategory>Burns Him All</BHA_SettingsCategory>
+	<BHA_Setting_CorpsesOnly>Mark corpses only</BHA_Setting_CorpsesOnly>
+	<BHA_Setting_CorpsesOnly_Desc>When enabled, the burn designation only applies to corpses. Disable to allow marking any flammable item.</BHA_Setting_CorpsesOnly_Desc>
+	<BHA_Setting_AvoidRotStink>Avoid rot stink when positioning</BHA_Setting_AvoidRotStink>
+	<BHA_Setting_AvoidRotStink_Desc>Pawns will pick shooting positions outside rot stink clouds when igniting targets.</BHA_Setting_AvoidRotStink_Desc>
+
+	<BHA_Designator_Label>Burn</BHA_Designator_Label>
+	<BHA_Designator_Desc>Mark corpses or items to be burned with incendiary weapons or fire spew from a safe distance.</BHA_Designator_Desc>
+
+	<BHA_Gizmo_BurnLabel>Burn target</BHA_Gizmo_BurnLabel>
+	<BHA_Gizmo_BurnDesc>Select corpses or items to ignite with equipped incendiary weapon or fire spew.</BHA_Gizmo_BurnDesc>
+
+	<BHA_FloatMenu_BurnNow>Burn {0} now</BHA_FloatMenu_BurnNow>
+	<BHA_FloatMenu_MarkBurn>Mark {0} for burning</BHA_FloatMenu_MarkBurn>
+	<BHA_FloatMenu_UnmarkBurn>Cancel burn mark on {0}</BHA_FloatMenu_UnmarkBurn>
+	<BHA_FloatMenu_NoTool>Cannot burn {0}: no incendiary weapon or ready fire spew</BHA_FloatMenu_NoTool>
+	<BHA_FloatMenu_Unreachable>Cannot burn {0}: path blocked by walls or forbidden door</BHA_FloatMenu_Unreachable>
+	<BHA_FloatMenu_OnlyRotStink>Cannot burn {0}: all firing positions are in rot stink</BHA_FloatMenu_OnlyRotStink>
+	<BHA_FloatMenu_NoLineOfSight>Cannot burn {0}: no clear line of sight in range</BHA_FloatMenu_NoLineOfSight>
+</LanguageData>

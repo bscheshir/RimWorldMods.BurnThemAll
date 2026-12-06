@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BHA_Incineration.labelShort>Поджог</BHA_Incineration.labelShort>
+	<BHA_Incineration.pawnLabel>Поджигатель</BHA_Incineration.pawnLabel>
+	<BHA_Incineration.gerundLabel>поджигает</BHA_Incineration.gerundLabel>
+	<BHA_Incineration.description>Поджигать отмеченные трупы и предметы с безопасной дистанции зажигательным оружием или огненным плевком.</BHA_Incineration.description>
+	<BHA_Incineration.verb>Поджечь</BHA_Incineration.verb>
+</LanguageData>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BHA_SettingsCategory>Burns Him All</BHA_SettingsCategory>
+	<BHA_Setting_CorpsesOnly>Отмечать только трупы</BHA_Setting_CorpsesOnly>
+	<BHA_Setting_CorpsesOnly_Desc>Если включено, метка сжигания ставится только на трупы. Отключите, чтобы разрешить сжигание любых горючих предметов.</BHA_Setting_CorpsesOnly_Desc>
+	<BHA_Setting_AvoidRotStink>Избегать трупного газа при выборе позиции</BHA_Setting_AvoidRotStink>
+	<BHA_Setting_AvoidRotStink_Desc>Поселенцы будут выбирать позицию для поджога за пределами облаков трупного газа.</BHA_Setting_AvoidRotStink_Desc>
+
+	<BHA_Designator_Label>Сжечь</BHA_Designator_Label>
+	<BHA_Designator_Desc>Отметить трупы или предметы для сжигания зажигательным оружием или огненным плевком с безопасной дистанции.</BHA_Designator_Desc>
+
+	<BHA_Gizmo_BurnLabel>Сжечь цель</BHA_Gizmo_BurnLabel>
+	<BHA_Gizmo_BurnDesc>Выделить трупы или предметы для поджога имеющимся зажигательным оружием или огненным плевком.</BHA_Gizmo_BurnDesc>
+
+	<BHA_FloatMenu_BurnNow>Сжечь {0} сейчас</BHA_FloatMenu_BurnNow>
+	<BHA_FloatMenu_MarkBurn>Отметить {0} для сжигания</BHA_FloatMenu_MarkBurn>
+	<BHA_FloatMenu_UnmarkBurn>Снять метку сжигания с {0}</BHA_FloatMenu_UnmarkBurn>
+	<BHA_FloatMenu_NoTool>Нельзя сжечь {0}: нет зажигательного оружия или готового плевка</BHA_FloatMenu_NoTool>
+	<BHA_FloatMenu_Unreachable>Нельзя сжечь {0}: путь перекрыт стенами или запрещённой дверью</BHA_FloatMenu_Unreachable>
+	<BHA_FloatMenu_OnlyRotStink>Нельзя сжечь {0}: все позиции находятся в трупном газе</BHA_FloatMenu_OnlyRotStink>
+	<BHA_FloatMenu_NoLineOfSight>Нельзя сжечь {0}: нет прямой видимости в радиусе атаки</BHA_FloatMenu_NoLineOfSight>
+</LanguageData>

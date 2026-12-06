@@ -1,0 +1,19 @@
+<svg xmlns="http://w3.org" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bhaSimpleFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F08A5D" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#C84B31" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(28.8, 28.8) scale(0.55)">
+    <!-- Внешний язык пламени с вогнутым правым верхним изгибом -->
+    <path d="M64 14 C69 36, 96 50, 96 78 C96 98, 82 112, 64 112 C46 112, 32 98, 32 78 C32 64, 39 52, 47 44 C46 53, 47 59, 49 62 C50 45, 57 29, 64 14 Z" fill="url(#bhaSimpleFlame)" stroke="#1C1917" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Внутренний язык пламени с повторяющимся изгибом у нижнего края -->
+    <path d="M64 56 C67 68, 78 75, 78 89 C78 99, 72 105, 64 105 C56 105, 50 99, 50 89 C50 82, 53 76, 57 72 C56 76, 57 79, 58 81 C58 72, 61 64, 64 56 Z" fill="#F9D5A7" fill-opacity="0.8"/>
+    <!-- Злобные глаза (острый угол к центру и вниз) -->
+    <polygon points="46,72 60,78 55,86" fill="#1C1917"/>
+    <polygon points="82,72 68,78 73,86" fill="#1C1917"/>
+    <!-- Чёрная хэллоуинская пасть с треугольными зубцами -->
+    <polygon points="44,88 52,93 57,89 64,94 71,89 76,93 84,88 78,101 71,97 64,102 57,97 50,101" fill="#1C1917"/>
+  </g>
+</svg>

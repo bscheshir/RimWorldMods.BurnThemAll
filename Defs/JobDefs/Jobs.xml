@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<JobDef>
+		<defName>BHA_BurnItemJob</defName>
+		<driverClass>BurnsHimAll.JobDriver_BurnItem</driverClass>
+		<reportString>burning TargetA.</reportString>
+		<casualInterruptible>true</casualInterruptible>
+		<alwaysShowWeapon>true</alwaysShowWeapon>
+	</JobDef>
+</Defs>

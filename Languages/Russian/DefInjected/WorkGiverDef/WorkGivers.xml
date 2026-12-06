@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<BHA_BurnItems.label>сжигать отмеченные объекты</BHA_BurnItems.label>
+	<BHA_BurnItems.verb>поджечь</BHA_BurnItems.verb>
+	<BHA_BurnItems.gerund>поджигает</BHA_BurnItems.gerund>
+</LanguageData>
