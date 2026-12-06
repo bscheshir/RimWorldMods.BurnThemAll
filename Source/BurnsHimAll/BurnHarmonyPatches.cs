@@ -41,6 +41,22 @@ namespace BurnsHimAll
         }
     }
 
+    [HarmonyPatch(typeof(FloatMenuOptionProvider_ExtinguishFires), "GetSingleOption")]
+    public static class Patch_FloatMenuOptionProvider_ExtinguishFires_GetSingleOption
+    {
+        public static bool Prefix(FloatMenuContext context, ref FloatMenuOption __result)
+        {
+            Map map = context?.FirstSelectedPawn?.Map;
+            if (map != null && BurnLogic.HasMarkedThingAtCell(context.ClickedCell, map))
+            {
+                __result = null;
+                return false;
+            }
+
+            return true;
+        }
+    }
+
     [HarmonyPatch(typeof(Pawn_WorkSettings), nameof(Pawn_WorkSettings.EnableAndInitialize))]
     public static class Patch_Pawn_WorkSettings_EnableAndInitialize
     {
@@ -59,19 +75,33 @@ namespace BurnsHimAll
     }
 
     [HarmonyPatch]
-    public static class Patch_WorkGiver_FightFires_HasJobOnThing
+    public static class Patch_WorkGiver_FightFires_FireIsBeingHandled
     {
-        public static bool Prepare() => TargetMethod() != null;
-
+        [HarmonyTargetMethod]
         public static MethodBase TargetMethod()
         {
-            Type type = AccessTools.TypeByName("RimWorld.WorkGiver_FightFires");
-            return type != null ? AccessTools.Method(type, "HasJobOnThing") : null;
+            Type type = typeof(Pawn).Assembly.GetType("RimWorld.WorkGiver_FightFires");
+            return AccessTools.Method(type, "FireIsBeingHandled", new[] { typeof(Fire), typeof(Pawn) });
         }
 
-        public static bool Prefix(Thing t, ref bool __result)
+        public static bool Prefix(Fire f, ref bool __result)
         {
-            if (BurnLogic.IsProtectedBurnFireOrTarget(t))
+            if (BurnLogic.IsProtectedFire(f))
+            {
+                __result = true;
+                return false;
+            }
+
+            return true;
+        }
+    }
+
+    [HarmonyPatch(typeof(JobDriver_BeatFire), "StartBeatingFireIfAnyAt")]
+    public static class Patch_JobDriver_BeatFire_StartBeatingFireIfAnyAt
+    {
+        public static bool Prefix(JobDriver_BeatFire __instance, IntVec3 cell, ref bool __result)
+        {
+            if (__instance?.pawn?.Map != null && BurnLogic.HasMarkedThingAtCell(cell, __instance.pawn.Map))
             {
                 __result = false;
                 return false;
@@ -81,14 +111,113 @@ namespace BurnsHimAll
         }
     }
 
+    [HarmonyPatch(typeof(Pawn_NativeVerbs), nameof(Pawn_NativeVerbs.TryBeatFire))]
+    public static class Patch_Pawn_NativeVerbs_TryBeatFire
+    {
+        private static bool isRedirecting;
+
+        public static bool Prefix(Pawn_NativeVerbs __instance, Fire targetFire, Pawn ___pawn, ref bool __result)
+        {
+            if (isRedirecting || !BurnLogic.IsProtectedFire(targetFire))
+            {
+                return true;
+            }
+
+            float searchRadius = ___pawn.Drafted ? 1.5f : 4.9f;
+            Fire alternative = FindNearbyUnprotectedFire(___pawn, searchRadius);
+            if (alternative != null)
+            {
+                if (___pawn?.jobs?.curDriver != null)
+                {
+                    ___pawn.jobs.curDriver.job.targetA = alternative;
+                }
+
+                isRedirecting = true;
+                try
+                {
+                    __result = __instance.TryBeatFire(alternative);
+                }
+                finally
+                {
+                    isRedirecting = false;
+                }
+
+                return false;
+            }
+
+            if (___pawn?.jobs?.curDriver != null)
+            {
+                ___pawn.jobs.EndCurrentJob(JobCondition.Succeeded);
+            }
+
+            __result = false;
+            return false;
+        }
+
+        private static Fire FindNearbyUnprotectedFire(Pawn pawn, float radius)
+        {
+            Map map = pawn?.Map;
+            if (map == null)
+            {
+                return null;
+            }
+
+            int count = GenRadial.NumCellsInRadius(radius);
+            for (int i = 0; i < count; i++)
+            {
+                IntVec3 c = pawn.Position + GenRadial.RadialPattern[i];
+                if (!c.InBounds(map) || BurnLogic.HasMarkedThingAtCell(c, map))
+                {
+                    continue;
+                }
+
+                List<Thing> things = c.GetThingList(map);
+                for (int j = 0; j < things.Count; j++)
+                {
+                    if (things[j] is Fire fire && !BurnLogic.IsProtectedFire(fire))
+                    {
+                        return fire;
+                    }
+                }
+            }
+
+            return null;
+        }
+    }
+
     [HarmonyPatch(typeof(Pawn_JobTracker), nameof(Pawn_JobTracker.StartJob))]
     public static class Patch_Pawn_JobTracker_StartJob
     {
-        public static bool Prefix(Job newJob)
+        public static bool Prefix(Pawn ___pawn, Job newJob)
         {
-            if ((newJob?.def == JobDefOf.BeatFire || newJob?.def == JobDefOf.ExtinguishSelf) && newJob.targetA.HasThing)
+            if (newJob == null)
             {
-                if (BurnLogic.IsProtectedBurnFireOrTarget(newJob.targetA.Thing))
+                return true;
+            }
+
+            if (newJob.def == JobDefOf.ExtinguishFiresNearby)
+            {
+                if (newJob.targetQueueA != null)
+                {
+                    newJob.targetQueueA.RemoveAll(t => t.HasThing && BurnLogic.IsProtectedFire(t.Thing));
+                }
+
+                if (newJob.targetQueueA == null || newJob.targetQueueA.Count == 0)
+                {
+                    return false;
+                }
+
+                return true;
+            }
+
+            if (newJob.def == JobDefOf.BeatFire || newJob.def == JobDefOf.ExtinguishSelf)
+            {
+                if (newJob.targetA.HasThing && BurnLogic.IsProtectedFire(newJob.targetA.Thing))
+                {
+                    return false;
+                }
+
+                if (___pawn?.Map != null && newJob.targetA.IsValid && BurnLogic.HasMarkedThingAtCell(newJob.targetA.Cell, ___pawn.Map))
                 {
                     return false;
                 }
@@ -116,8 +245,10 @@ namespace BurnsHimAll
     [HarmonyPatch]
     public static class Patch_Building_FirefoamPopper_CanEverPop
     {
+        [HarmonyPrepare]
         public static bool Prepare() => TargetMethod() != null;
 
+        [HarmonyTargetMethod]
         public static MethodBase TargetMethod()
         {
             return AccessTools.Method(typeof(Building_FirefoamPopper), "CanEverPop");

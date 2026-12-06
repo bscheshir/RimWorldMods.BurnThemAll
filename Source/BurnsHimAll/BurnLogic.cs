@@ -81,7 +81,7 @@ namespace BurnsHimAll
             return false;
         }
 
-        public static bool IsProtectedBurnFireOrTarget(Thing t)
+        public static bool IsProtectedFire(Thing t)
         {
             if (t == null)
             {
@@ -93,9 +93,17 @@ namespace BurnsHimAll
                 return true;
             }
 
-            if (t is Fire fire && fire.parent != null && HasBurnDesignation(fire.parent))
+            if (t is Fire fire)
             {
-                return true;
+                if (fire.parent != null && HasBurnDesignation(fire.parent))
+                {
+                    return true;
+                }
+
+                if (fire.Map != null && HasMarkedThingAtCell(fire.Position, fire.Map))
+                {
+                    return true;
+                }
             }
 
             return false;
@@ -138,7 +146,7 @@ namespace BurnsHimAll
                 {
                     if (things[j] is Fire fire)
                     {
-                        if (IsProtectedBurnFireOrTarget(fire))
+                        if (IsProtectedFire(fire))
                         {
                             foundProtected = true;
                         }
