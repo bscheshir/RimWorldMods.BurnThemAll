@@ -4,7 +4,7 @@ using UnityEngine;
 using Verse;
 using Verse.AI;
 
-namespace BurnsHimAll
+namespace BurnThemAll
 {
     public enum BurnPositionStatus
     {
@@ -81,7 +81,7 @@ namespace BurnsHimAll
             float maxRange = tool.Range;
             float safeRadius = tool.ExplosionRadius + tool.ForcedMissRadius;
             float minSafeDist = Mathf.Max(tool.MinRange, tool.IsSpew ? 1.5f : safeRadius + 1.2f);
-            bool avoidRotStink = BurnsHimAllMod.Settings?.avoidRotStink ?? true;
+            bool avoidRotStink = BurnThemAllMod.Settings?.avoidRotStink ?? true;
 
             bool anyReachable = false;
             bool anyWithLos = false;

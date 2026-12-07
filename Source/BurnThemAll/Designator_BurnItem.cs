@@ -3,7 +3,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace BurnsHimAll
+namespace BurnThemAll
 {
     public class Designator_BurnItem : Designator
     {
@@ -13,7 +13,7 @@ namespace BurnsHimAll
         {
             defaultLabel = "BHA_Designator_Label".Translate();
             defaultDesc = "BHA_Designator_Desc".Translate();
-            icon = BurnsHimAllAssets.IconBurnItem;
+            icon = BurnThemAllAssets.IconBurnItem;
             soundDragSustain = SoundDefOf.Designate_DragStandard;
             soundDragChanged = SoundDefOf.Designate_DragStandard_Changed;
             useMouseIcon = true;

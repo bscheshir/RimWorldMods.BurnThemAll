@@ -3,7 +3,7 @@
 	<WorkGiverDef>
 		<defName>BHA_BurnItems</defName>
 		<label>burn marked items</label>
-		<giverClass>BurnsHimAll.WorkGiver_BurnItem</giverClass>
+		<giverClass>BurnThemAll.WorkGiver_BurnItem</giverClass>
 		<workType>BHA_Incineration</workType>
 		<priorityInType>50</priorityInType>
 		<verb>burn</verb>

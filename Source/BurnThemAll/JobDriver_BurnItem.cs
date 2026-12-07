@@ -3,7 +3,7 @@ using RimWorld;
 using Verse;
 using Verse.AI;
 
-namespace BurnsHimAll
+namespace BurnThemAll
 {
     public class JobDriver_BurnItem : JobDriver
     {

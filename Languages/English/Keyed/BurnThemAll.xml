@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<BHA_SettingsCategory>Burns Him All</BHA_SettingsCategory>
+	<BHA_SettingsCategory>Burn Them All</BHA_SettingsCategory>
 	<BHA_Setting_CorpsesOnly>Mark corpses only</BHA_Setting_CorpsesOnly>
 	<BHA_Setting_CorpsesOnly_Desc>When enabled, the burn designation only applies to corpses. Disable to allow marking any flammable item.</BHA_Setting_CorpsesOnly_Desc>
 	<BHA_Setting_AvoidRotStink>Avoid rot stink when positioning</BHA_Setting_AvoidRotStink>

@@ -3,7 +3,7 @@
 <Project>
 	<PropertyGroup>
 		<RimWorldPath>C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldPath>
-		<ModFolder>$(RimWorldPath)\Mods\BurnsHimAll</ModFolder>
+		<ModFolder>$(RimWorldPath)\Mods\BurnThemAll</ModFolder>
 		<ReferencesFolder>..\_References</ReferencesFolder>
 	</PropertyGroup>
 </Project>

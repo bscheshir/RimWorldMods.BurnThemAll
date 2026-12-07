@@ -1,11 +1,11 @@
 using UnityEngine;
 using Verse;
 
-namespace BurnsHimAll
+namespace BurnThemAll
 {
     public static class ModSettingsWindow
     {
-        public static void Draw(Rect inRect, BurnsHimAllSettings settings)
+        public static void Draw(Rect inRect, BurnThemAllSettings settings)
         {
             Listing_Standard listing = new Listing_Standard();
             listing.Begin(inRect);

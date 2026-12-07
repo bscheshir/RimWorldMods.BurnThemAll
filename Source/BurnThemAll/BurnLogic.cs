@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using RimWorld;
 using Verse;
 
-namespace BurnsHimAll
+namespace BurnThemAll
 {
     public static class BurnLogic
     {
@@ -18,7 +18,7 @@ namespace BurnsHimAll
                 return false;
             }
 
-            bool corpsesOnly = BurnsHimAllMod.Settings?.corpsesOnly ?? true;
+            bool corpsesOnly = BurnThemAllMod.Settings?.corpsesOnly ?? true;
             if (corpsesOnly && !(thing is Corpse))
             {
                 return false;

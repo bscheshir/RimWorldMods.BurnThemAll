@@ -1,8 +1,8 @@
 using Verse;
 
-namespace BurnsHimAll
+namespace BurnThemAll
 {
-    public sealed class BurnsHimAllSettings : ModSettings
+    public sealed class BurnThemAllSettings : ModSettings
     {
         public const bool DefaultCorpsesOnly = true;
         public const bool DefaultAvoidRotStink = true;

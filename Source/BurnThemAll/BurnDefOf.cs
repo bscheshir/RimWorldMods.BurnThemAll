@@ -1,7 +1,7 @@
 using RimWorld;
 using Verse;
 
-namespace BurnsHimAll
+namespace BurnThemAll
 {
     [DefOf]
     public static class BurnDefOf

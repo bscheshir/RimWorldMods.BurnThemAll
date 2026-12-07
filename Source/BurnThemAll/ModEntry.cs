@@ -3,15 +3,15 @@ using HarmonyLib;
 using UnityEngine;
 using Verse;
 
-namespace BurnsHimAll
+namespace BurnThemAll
 {
-    public sealed class BurnsHimAllMod : Mod
+    public sealed class BurnThemAllMod : Mod
     {
-        public static BurnsHimAllSettings Settings { get; private set; }
+        public static BurnThemAllSettings Settings { get; private set; }
 
-        public BurnsHimAllMod(ModContentPack content) : base(content)
+        public BurnThemAllMod(ModContentPack content) : base(content)
         {
-            Settings = GetSettings<BurnsHimAllSettings>();
+            Settings = GetSettings<BurnThemAllSettings>();
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
@@ -31,13 +31,13 @@ namespace BurnsHimAll
     {
         static HarmonyInitializer()
         {
-            Harmony harmony = new Harmony("BSCheshir.BurnsHimAll");
+            Harmony harmony = new Harmony("BSCheshir.BurnThemAll");
             harmony.PatchAll(Assembly.GetExecutingAssembly());
         }
     }
 
     [StaticConstructorOnStartup]
-    public static class BurnsHimAllAssets
+    public static class BurnThemAllAssets
     {
         public static readonly Texture2D IconBurnItem = ContentFinder<Texture2D>.Get("UI/Designators/BurnItem", false) ?? BaseContent.BadTex;
     }

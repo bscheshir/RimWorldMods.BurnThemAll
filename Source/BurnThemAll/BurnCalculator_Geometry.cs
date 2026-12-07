@@ -3,7 +3,7 @@ using RimWorld;
 using UnityEngine;
 using Verse;
 
-namespace BurnsHimAll
+namespace BurnThemAll
 {
     public static class BurnCalculator_Geometry
     {

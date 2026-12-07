@@ -3,7 +3,7 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/DesignationCategoryDef[defName="Orders"]/specialDesignatorClasses</xpath>
 		<value>
-			<li>BurnsHimAll.Designator_BurnItem</li>
+			<li>BurnThemAll.Designator_BurnItem</li>
 		</value>
 	</Operation>
 </Patch>

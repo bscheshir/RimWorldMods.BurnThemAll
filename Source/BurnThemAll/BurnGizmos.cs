@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Verse;
 
-namespace BurnsHimAll
+namespace BurnThemAll
 {
     public static class BurnGizmos
     {
@@ -29,7 +29,7 @@ namespace BurnsHimAll
             {
                 defaultLabel = "BHA_Gizmo_BurnLabel".Translate(),
                 defaultDesc = "BHA_Gizmo_BurnDesc".Translate(),
-                icon = BurnsHimAllAssets.IconBurnItem,
+                icon = BurnThemAllAssets.IconBurnItem,
                 action = () => Find.DesignatorManager.Select(cachedDesignator)
             };
 

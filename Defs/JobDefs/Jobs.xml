@@ -2,7 +2,7 @@
 <Defs>
 	<JobDef>
 		<defName>BHA_BurnItemJob</defName>
-		<driverClass>BurnsHimAll.JobDriver_BurnItem</driverClass>
+		<driverClass>BurnThemAll.JobDriver_BurnItem</driverClass>
 		<reportString>burning TargetA.</reportString>
 		<casualInterruptible>true</casualInterruptible>
 		<alwaysShowWeapon>true</alwaysShowWeapon>
