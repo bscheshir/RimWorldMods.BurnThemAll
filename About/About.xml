@@ -26,6 +26,7 @@
 Mark corpses (or any items) to be burned at a safe distance outside rot stink using incendiary weapons, Molotovs, flamethrowers, or fire spew abilities.
 
 Features:
+- Dedicated "Incinerate" work type in the Work tab to flexibly assign and prioritize arsonists.
 - Drag-select designation tool in Orders and gizmo on pawns with incendiary weapons or fire spew (works both drafted and undrafted).
 - Right-click context menu to burn immediately or mark for burning.
 - Pawns stay outside rot stink clouds and ignite targets until they catch fire, re-igniting if the fire goes out before destruction.
@@ -36,6 +37,7 @@ Features:
 Помечайте трупы (или любые предметы) для дистанционного сжигания вне зоны трупного газа с помощью зажигательного оружия, коктейлей Молотова, огнемётов или огненного плевка.
 
 Возможности:
+- Выделенная категория работ «Поджог» во вкладке «Работа» для гибкого назначения поджигателей и настройки приоритетов.
 - Инструмент выделения рамкой в меню «Приказы» и кнопка у пешек с зажигательным оружием или плевком (работает и в призыве, и в мирном режиме).
 - Контекстное меню по ПКМ для немедленного поджога или постановки метки.
 - Поселенцы держатся вне трупных газов и поджигают цель, пока она не загорится, повторяя поджог при затухании до полного уничтожения.
