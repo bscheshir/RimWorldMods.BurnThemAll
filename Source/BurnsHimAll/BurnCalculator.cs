@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -17,13 +18,58 @@ namespace BurnsHimAll
     {
         public static BurnPositionStatus TryFindSafeStandCell(Pawn pawn, Thing target, IncendiaryTool tool, out IntVec3 bestCell)
         {
-            return TryFindSafeStandAndAim(pawn, target, tool, out bestCell, out _);
+            return TryFindSafeStandAndAim(pawn, target, tool, out bestCell, out _, out _);
         }
 
-        public static BurnPositionStatus TryFindSafeStandAndAim(Pawn pawn, Thing target, IncendiaryTool tool, out IntVec3 bestCell, out IntVec3 bestAimCell)
+        public static BurnPositionStatus TryFindBestToolStandAndAim(Pawn pawn, Thing target, out IncendiaryTool bestTool, out IntVec3 bestCell, out IntVec3 bestAimCell)
+        {
+            bestTool = default;
+            bestCell = IntVec3.Invalid;
+            bestAimCell = target != null ? target.Position : IntVec3.Invalid;
+
+            List<IncendiaryTool> tools = BurnCalculator_Tools.FindAllTools(pawn, includeCooldownSpew: false);
+            if (tools.Count == 0)
+            {
+                return BurnPositionStatus.Unreachable;
+            }
+
+            BurnPositionStatus fallbackStatus = BurnPositionStatus.Unreachable;
+            int maxTargetsHit = -1;
+            float bestTieScore = float.MinValue;
+
+            for (int i = 0; i < tools.Count; i++)
+            {
+                IncendiaryTool tool = tools[i];
+                BurnPositionStatus status = TryFindSafeStandAndAim(pawn, target, tool, out IntVec3 cell, out IntVec3 aim, out int targetsHit);
+                if (status != BurnPositionStatus.Ok)
+                {
+                    if (status > fallbackStatus)
+                    {
+                        fallbackStatus = status;
+                    }
+
+                    continue;
+                }
+
+                float tieScore = -pawn.Position.DistanceTo(cell) + (tool.Weapon == pawn.equipment?.Primary ? 2f : 0f);
+                if (targetsHit > maxTargetsHit || (targetsHit == maxTargetsHit && tieScore > bestTieScore))
+                {
+                    maxTargetsHit = targetsHit;
+                    bestTieScore = tieScore;
+                    bestTool = tool;
+                    bestCell = cell;
+                    bestAimCell = aim;
+                }
+            }
+
+            return bestCell.IsValid ? BurnPositionStatus.Ok : fallbackStatus;
+        }
+
+        public static BurnPositionStatus TryFindSafeStandAndAim(Pawn pawn, Thing target, IncendiaryTool tool, out IntVec3 bestCell, out IntVec3 bestAimCell, out int bestTargetsHit)
         {
             bestCell = IntVec3.Invalid;
             bestAimCell = target != null ? target.Position : IntVec3.Invalid;
+            bestTargetsHit = 0;
 
             if (pawn?.Map == null || target == null || !target.Spawned || !tool.IsValid)
             {
@@ -72,18 +118,21 @@ namespace BurnsHimAll
                 anyWithLos = true;
 
                 IntVec3 candidateAim = targetPos;
-                int spewTargetsHit = 1;
+                int targetsHit = 1;
 
                 if (tool.IsSpew)
                 {
-                    if (!BurnCalculator_Geometry.TryFindBestSpewAimFromStand(pawn, cell, target, tool, out candidateAim, out spewTargetsHit))
+                    if (!BurnCalculator_Geometry.TryFindBestSpewAimFromStand(pawn, cell, target, tool, out candidateAim, out targetsHit))
                     {
                         continue;
                     }
                 }
-                else if (safeRadius > 0f && BurnCalculator_Geometry.HasFriendlyInExplosionRadius(pawn, map, candidateAim, safeRadius + 1.1f))
+                else
                 {
-                    continue;
+                    if (!BurnCalculator_Geometry.TryFindBestExplosionAimFromStand(pawn, cell, target, tool, out candidateAim, out targetsHit))
+                    {
+                        continue;
+                    }
                 }
 
                 anySafeFromFriendly = true;
@@ -94,12 +143,13 @@ namespace BurnsHimAll
                     continue;
                 }
 
-                float score = (spewTargetsHit * 100f) - pawn.Position.DistanceTo(cell) - (inRotStink ? 50f : 0f);
+                float score = (targetsHit * 100f) - pawn.Position.DistanceTo(cell) - (inRotStink ? 50f : 0f);
                 if (score > bestScore)
                 {
                     bestScore = score;
                     bestCell = cell;
                     bestAimCell = candidateAim;
+                    bestTargetsHit = targetsHit;
                 }
             }
 

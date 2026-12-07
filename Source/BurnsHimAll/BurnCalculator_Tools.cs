@@ -24,15 +24,21 @@ namespace BurnsHimAll
     {
         public static IncendiaryTool FindBestTool(Pawn pawn, bool includeCooldownSpew)
         {
-            IncendiaryTool empty = default;
+            List<IncendiaryTool> tools = FindAllTools(pawn, includeCooldownSpew);
+            return tools.Count > 0 ? tools[0] : default;
+        }
+
+        public static List<IncendiaryTool> FindAllTools(Pawn pawn, bool includeCooldownSpew)
+        {
+            List<IncendiaryTool> result = new List<IncendiaryTool>();
             if (pawn == null || pawn.WorkTagIsDisabled(WorkTags.Violent))
             {
-                return empty;
+                return result;
             }
 
             if (pawn.equipment?.Primary != null && TryExtractWeaponTool(pawn.equipment.Primary, out IncendiaryTool primaryTool))
             {
-                return primaryTool;
+                result.Add(primaryTool);
             }
 
             if (pawn.inventory?.innerContainer != null)
@@ -42,7 +48,7 @@ namespace BurnsHimAll
                 {
                     if (inv[i] is ThingWithComps twc && TryExtractWeaponTool(twc, out IncendiaryTool invTool))
                     {
-                        return invTool;
+                        result.Add(invTool);
                     }
                 }
             }
@@ -58,11 +64,11 @@ namespace BurnsHimAll
                         continue;
                     }
 
-                    return spewTool;
+                    result.Add(spewTool);
                 }
             }
 
-            return empty;
+            return result;
         }
 
         private static bool TryExtractWeaponTool(ThingWithComps weapon, out IncendiaryTool tool)
