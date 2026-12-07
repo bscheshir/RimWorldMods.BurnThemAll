@@ -29,7 +29,7 @@ Features:
 - Drag-select designation tool in Orders and gizmo on pawns with incendiary weapons or fire spew (works both drafted and undrafted).
 - Right-click context menu to burn immediately or mark for burning.
 - Pawns stay outside rot stink clouds and ignite targets until they catch fire, re-igniting if the fire goes out before destruction.
-- Firefighters, mechanoids, firefoam packs, and poppers completely ignore fire attached to marked targets.
+- Firefighters, mechanoids, and firefoam poppers completely ignore fire attached to marked targets.
 - Configurable filter (corpses only or any burnable item).
 
 -----------------------------------------
@@ -39,7 +39,7 @@ Features:
 - Инструмент выделения рамкой в меню «Приказы» и кнопка у пешек с зажигательным оружием или плевком (работает и в призыве, и в мирном режиме).
 - Контекстное меню по ПКМ для немедленного поджога или постановки метки.
 - Поселенцы держатся вне трупных газов и поджигают цель, пока она не загорится, повторяя поджог при затухании до полного уничтожения.
-- Пожарные, механоиды, пенопакеты и хлопушки полностью игнорируют огонь на отмеченных целях.
+- Пожарные, механоиды и противопожарные хлопушки полностью игнорируют огонь на отмеченных целях.
 - Настраиваемый фильтр (только трупы или любые горючие предметы).
 -----------------------------------------
 Supported Languages:
