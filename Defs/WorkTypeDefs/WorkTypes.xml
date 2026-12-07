@@ -7,7 +7,7 @@
 		<gerundLabel>incinerating</gerundLabel>
 		<description>Ignite designated corpses and items from a safe distance using incendiary weapons or fire spew.</description>
 		<verb>Ignite</verb>
-		<naturalPriority>1340</naturalPriority>
+		<naturalPriority>1450</naturalPriority>
 		<alwaysStartActive>true</alwaysStartActive>
 		<requireCapableColonist>true</requireCapableColonist>
 		<workTags>

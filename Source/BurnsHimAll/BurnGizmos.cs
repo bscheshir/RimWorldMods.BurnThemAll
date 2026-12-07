@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using UnityEngine;
 using Verse;
 
 namespace BurnsHimAll
@@ -15,7 +14,7 @@ namespace BurnsHimAll
                 yield break;
             }
 
-            IncendiaryTool tool = BurnCalculator.FindBestTool(pawn, includeCooldownSpew: true);
+            IncendiaryTool tool = BurnCalculator_Tools.FindBestTool(pawn, includeCooldownSpew: true);
             if (!tool.IsValid)
             {
                 yield break;

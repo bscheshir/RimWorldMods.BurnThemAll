@@ -27,8 +27,8 @@ namespace BurnsHimAll
 
             Toil findSpot = Toils_General.Do(() =>
             {
-                IncendiaryTool tool = BurnCalculator.FindBestTool(pawn, includeCooldownSpew: false);
-                if (!tool.IsValid || BurnCalculator.TryFindSafeStandCell(pawn, TargetItem, tool, out IntVec3 standCell) != BurnPositionStatus.Ok)
+                IncendiaryTool tool = BurnCalculator_Tools.FindBestTool(pawn, includeCooldownSpew: false);
+                if (!tool.IsValid || BurnCalculator.TryFindSafeStandAndAim(pawn, TargetItem, tool, out IntVec3 standCell, out IntVec3 aimCell) != BurnPositionStatus.Ok)
                 {
                     EndJobWith(JobCondition.Incompletable);
                     return;
@@ -36,6 +36,7 @@ namespace BurnsHimAll
 
                 EquipInventoryWeaponIfNeeded(tool);
                 job.SetTarget(TargetIndex.B, standCell);
+                job.SetTarget(TargetIndex.C, aimCell);
             });
             yield return findSpot;
 
@@ -50,32 +51,30 @@ namespace BurnsHimAll
                     return;
                 }
 
-                IncendiaryTool tool = BurnCalculator.FindBestTool(pawn, includeCooldownSpew: false);
+                IncendiaryTool tool = BurnCalculator_Tools.FindBestTool(pawn, includeCooldownSpew: false);
                 if (!tool.IsValid)
                 {
                     EndJobWith(JobCondition.Incompletable);
                     return;
                 }
 
-                pawn.rotationTracker.FaceTarget(TargetItem);
+                LocalTargetInfo aimTarget = job.GetTarget(TargetIndex.C).IsValid
+                    ? job.GetTarget(TargetIndex.C)
+                    : new LocalTargetInfo(TargetItem);
+
+                pawn.rotationTracker.FaceTarget(aimTarget);
                 if (tool.Ability != null)
                 {
-                    tool.Ability.Activate(TargetItem, TargetItem);
+                    tool.Ability.Activate(aimTarget, aimTarget);
                 }
                 else if (tool.Verb != null)
                 {
-                    tool.Verb.TryStartCastOn(TargetItem, surpriseAttack: false, canHitNonTargetPawns: true);
+                    tool.Verb.TryStartCastOn(aimTarget, surpriseAttack: false, canHitNonTargetPawns: true);
                 }
             };
             castAttack.tickAction = () =>
             {
-                if (BurnLogic.IsTargetCurrentlyBurning(TargetItem))
-                {
-                    ReadyForNextToil();
-                    return;
-                }
-
-                if (!pawn.stances.FullBodyBusy)
+                if (BurnLogic.IsTargetCurrentlyBurning(TargetItem) || !pawn.stances.FullBodyBusy)
                 {
                     ReadyForNextToil();
                 }

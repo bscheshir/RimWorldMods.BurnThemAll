@@ -37,7 +37,7 @@ namespace BurnsHimAll
                         () => BurnLogic.SetBurnDesignation(thing, true)));
                 }
 
-                IncendiaryTool tool = BurnCalculator.FindBestTool(pawn, includeCooldownSpew: false);
+                IncendiaryTool tool = BurnCalculator_Tools.FindBestTool(pawn, includeCooldownSpew: false);
                 if (!tool.IsValid)
                 {
                     opts.Add(new FloatMenuOption(

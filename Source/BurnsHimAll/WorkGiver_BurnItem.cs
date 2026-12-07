@@ -27,7 +27,7 @@ namespace BurnsHimAll
                 return true;
             }
 
-            return !BurnCalculator.FindBestTool(pawn, includeCooldownSpew: false).IsValid;
+            return !BurnCalculator_Tools.FindBestTool(pawn, includeCooldownSpew: false).IsValid;
         }
 
         public override bool HasJobOnThing(Pawn pawn, Thing t, bool forced = false)
@@ -42,7 +42,7 @@ namespace BurnsHimAll
                 return false;
             }
 
-            IncendiaryTool tool = BurnCalculator.FindBestTool(pawn, includeCooldownSpew: false);
+            IncendiaryTool tool = BurnCalculator_Tools.FindBestTool(pawn, includeCooldownSpew: false);
             if (!tool.IsValid)
             {
                 return false;
