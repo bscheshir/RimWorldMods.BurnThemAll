@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-	<BHA_SettingsCategory>Burns Him All</BHA_SettingsCategory>
+	<BHA_SettingsCategory>Burn Them All</BHA_SettingsCategory>
 	<BHA_Setting_CorpsesOnly>Отмечать только трупы</BHA_Setting_CorpsesOnly>
 	<BHA_Setting_CorpsesOnly_Desc>Если включено, метка сжигания ставится только на трупы. Отключите, чтобы разрешить сжигание любых горючих предметов.</BHA_Setting_CorpsesOnly_Desc>
 	<BHA_Setting_AvoidRotStink>Избегать трупного газа при выборе позиции</BHA_Setting_AvoidRotStink>
@@ -19,4 +19,5 @@
 	<BHA_FloatMenu_Unreachable>Нельзя сжечь {0}: путь перекрыт стенами или запрещённой дверью</BHA_FloatMenu_Unreachable>
 	<BHA_FloatMenu_OnlyRotStink>Нельзя сжечь {0}: все позиции находятся в трупном газе</BHA_FloatMenu_OnlyRotStink>
 	<BHA_FloatMenu_NoLineOfSight>Нельзя сжечь {0}: нет прямой видимости в радиусе атаки</BHA_FloatMenu_NoLineOfSight>
+	<BHA_FloatMenu_TooCloseOrUnsafe>Нельзя сжечь {0}: слишком близко или союзники в зоне взрыва</BHA_FloatMenu_TooCloseOrUnsafe>
 </LanguageData>

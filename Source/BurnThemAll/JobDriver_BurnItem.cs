@@ -62,10 +62,15 @@ namespace BurnThemAll
                     : new LocalTargetInfo(TargetItem);
 
                 pawn.rotationTracker.FaceTarget(aimTarget);
-                Verb verbToCast = chosenTool.Ability != null ? chosenTool.Ability.verb : chosenTool.Verb;
-                if (verbToCast != null)
+                if (chosenTool.Ability != null)
                 {
-                    verbToCast.TryStartCastOn(aimTarget, surpriseAttack: false, canHitNonTargetPawns: true);
+                    Job abilityJob = chosenTool.Ability.GetJob(aimTarget, aimTarget);
+                    ReadyForNextToil();
+                    pawn.jobs.StartJob(abilityJob, JobCondition.InterruptForced, null, resumeCurJobAfterwards: true);
+                }
+                else if (chosenTool.Verb != null)
+                {
+                    chosenTool.Verb.TryStartCastOn(aimTarget, surpriseAttack: false, canHitNonTargetPawns: true);
                 }
             };
             castAttack.tickAction = () =>

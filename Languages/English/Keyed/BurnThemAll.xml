@@ -19,4 +19,5 @@
 	<BHA_FloatMenu_Unreachable>Cannot burn {0}: path blocked by walls or forbidden door</BHA_FloatMenu_Unreachable>
 	<BHA_FloatMenu_OnlyRotStink>Cannot burn {0}: all firing positions are in rot stink</BHA_FloatMenu_OnlyRotStink>
 	<BHA_FloatMenu_NoLineOfSight>Cannot burn {0}: no clear line of sight in range</BHA_FloatMenu_NoLineOfSight>
+	<BHA_FloatMenu_TooCloseOrUnsafe>Cannot burn {0}: too close or allies in blast radius</BHA_FloatMenu_TooCloseOrUnsafe>
 </LanguageData>

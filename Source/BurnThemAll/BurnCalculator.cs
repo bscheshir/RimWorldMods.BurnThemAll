@@ -11,6 +11,7 @@ namespace BurnThemAll
         Ok,
         Unreachable,
         NoLineOfSight,
+        TooCloseOrUnsafe,
         OnlyInRotStink
     }
 
@@ -98,7 +99,7 @@ namespace BurnThemAll
                 }
 
                 float distToTarget = cell.DistanceTo(targetPos);
-                if (distToTarget < minSafeDist || distToTarget > maxRange)
+                if (distToTarget > maxRange)
                 {
                     continue;
                 }
@@ -116,6 +117,11 @@ namespace BurnThemAll
                 }
 
                 anyWithLos = true;
+
+                if (distToTarget < minSafeDist)
+                {
+                    continue;
+                }
 
                 IntVec3 candidateAim = targetPos;
                 int targetsHit = 1;
@@ -163,9 +169,14 @@ namespace BurnThemAll
                 return BurnPositionStatus.Unreachable;
             }
 
-            if (!anyWithLos || !anySafeFromFriendly)
+            if (!anyWithLos)
             {
                 return BurnPositionStatus.NoLineOfSight;
+            }
+
+            if (!anySafeFromFriendly)
+            {
+                return BurnPositionStatus.TooCloseOrUnsafe;
             }
 
             return BurnPositionStatus.OnlyInRotStink;

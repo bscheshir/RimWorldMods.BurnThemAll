@@ -53,7 +53,9 @@ namespace BurnThemAll
                         ? "BHA_FloatMenu_Unreachable"
                         : posStatus == BurnPositionStatus.OnlyInRotStink
                             ? "BHA_FloatMenu_OnlyRotStink"
-                            : "BHA_FloatMenu_NoLineOfSight";
+                            : posStatus == BurnPositionStatus.TooCloseOrUnsafe
+                                ? "BHA_FloatMenu_TooCloseOrUnsafe"
+                                : "BHA_FloatMenu_NoLineOfSight";
 
                     opts.Add(new FloatMenuOption(
                         reasonKey.Translate(thing.LabelShortCap),
